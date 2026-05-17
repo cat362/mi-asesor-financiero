@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mi Asesor Financiero</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#0f172a">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Mi Asesor Financiero</h1>
+        </header>
+
+        <section class="glass-card balance-section">
+            <div class="balance-title">Saldo Total Disponible</div>
+            <div class="balance-amount" id="total-balance">S/. 0.00</div>
+            <button class="btn btn-primary" id="btn-add-expense">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                </svg>
+                Registrar Gasto
+            </button>
+            <button class="btn btn-secondary" id="btn-add-income">
+                + Recibir Ingreso (ej. Sueldo)
+            </button>
+        </section>
+
+        <section class="glass-card budget-section hidden" id="budget-section">
+            <h2 class="history-section h2" style="font-size:1rem; margin-bottom: 1rem;">Distribución de Presupuesto</h2>
+            <div class="budget-grid">
+                <div class="budget-item ahorro">
+                    <h3>Ahorro (50%)</h3>
+                    <div class="amount" id="amt-ahorro">S/. 0.00</div>
+                </div>
+                <div class="budget-item personal">
+                    <h3>Gastos Person. (30%)</h3>
+                    <div class="amount" id="amt-personal">S/. 0.00</div>
+                </div>
+                <div class="budget-item gustos">
+                    <h3>Gustos (10%)</h3>
+                    <div class="amount" id="amt-gustos">S/. 0.00</div>
+                </div>
+                <div class="budget-item ayuda">
+                    <h3>Ayuda (10%)</h3>
+                    <div class="amount" id="amt-ayuda">S/. 0.00</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card history-section">
+            <h2>Movimientos Recientes</h2>
+            <div class="expense-list" id="expense-list">
+                <!-- Los gastos se inyectarán aquí -->
+                <p style="color: var(--text-muted); text-align: center; font-size: 0.875rem;">No hay movimientos aún.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal para Agregar Gasto -->
+    <div class="modal-overlay" id="expense-modal">
+        <div class="modal-content">
+            <h2 style="margin-bottom: 1.5rem;">Nuevo Gasto</h2>
+            <form id="expense-form">
+                <div class="form-group">
+                    <label for="exp-desc">¿Qué compraste?</label>
+                    <input type="text" id="exp-desc" class="form-control" placeholder="Ej. Menú, Pasaje, etc." required>
+                </div>
+                <div class="form-group">
+                    <label for="exp-amount">Monto (S/.)</label>
+                    <input type="number" id="exp-amount" class="form-control" placeholder="0.00" step="0.01" required>
+                </div>
+                <div class="form-group" id="cat-group">
+                    <label for="exp-cat">Categoría</label>
+                    <select id="exp-cat" class="form-control" required>
+                        <option value="personal">Gastos Personales (Comida, transporte)</option>
+                        <option value="gustos">Gustos (Salidas, antojos)</option>
+                        <option value="ayuda">Ayuda (Donaciones)</option>
+                        <option value="ahorro">Ahorro (Retiros)</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-expense" style="margin-top: 0;">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Agregar Ingreso -->
+    <div class="modal-overlay" id="income-modal">
+        <div class="modal-content">
+            <h2 style="margin-bottom: 1.5rem;">Nuevo Ingreso</h2>
+            <form id="income-form">
+                <div class="form-group">
+                    <label for="inc-amount">Monto de Ingreso (S/.)</label>
+                    <input type="number" id="inc-amount" class="form-control" placeholder="Ej. 2800" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Tipo de Ingreso</label>
+                    <select id="inc-type" class="form-control" required>
+                        <option value="full">Sueldo / Presupuesto Completo (Se dividirá 50-30-10-10)</option>
+                        <option value="survival">Solo para Gastos Personales (Ej. Los 60 soles actuales)</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-income" style="margin-top: 0;">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Añadir Ingreso</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
